@@ -1,0 +1,87 @@
+/* Viernes de Miyes — versión celular: menús compactos, controles táctiles y carrera en horizontal */
+html.movil,html.movil body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+html.movil input,html.movil select,html.movil textarea{-webkit-user-select:text;user-select:text;font-size:16px}
+
+/* ---------- barra de arriba ---------- */
+body.movil #top{gap:8px;padding:calc(env(safe-area-inset-top,0px) + 6px) max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px))}
+body.movil #top .marca b{font-size:20px;white-space:nowrap}
+body.movil #top .marca span{display:none}
+body.movil #top .plata span{font-size:11px}
+body.movil #top .plata b{font-size:17px;white-space:nowrap}
+body.movil #top .acc{gap:5px}
+body.movil #top .acc button{width:36px;height:36px;border-radius:10px;font-size:17px}
+body.movil #top .acc button.kiob{padding:0 9px;font-size:14px}
+body.movil #bPad{display:none}
+body.movil #main{padding:10px max(10px,env(safe-area-inset-left,0px)) 24px}
+body.movil #pie{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}
+@media (max-width:520px){body.movil #top .acc button.kiob{width:36px;padding:0;font-size:0}body.movil #top .acc button.kiob::before{content:"🛒";font-size:17px}
+  body.movil #top .marca b{font-size:17px}}
+
+/* ---------- inicio y menús ---------- */
+body.movil .inicio .hero{padding:16px 16px;margin-bottom:10px}
+body.movil .inicio .hero h1{font-size:30px}
+body.movil .inicio .hero p{font-size:15px}
+body.movil .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+body.movil .tile{min-height:0;padding:12px;gap:3px;border-radius:13px}
+body.movil .tile i{font-size:24px}
+body.movil .tile b{font-size:16px}
+body.movil .tile span{font-size:12.5px}
+body.movil .tile:hover{transform:none}
+@media (orientation:landscape){body.movil .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+body.movil .copa{padding:14px}
+body.movil .copa h2,body.movil .bienv h2{font-size:30px;line-height:1.05}
+body.movil .sub{font-size:15px}
+body.movil .btn{min-height:46px}
+body.movil .wgrid{grid-template-columns:1fr}
+body.movil .pzrow{grid-template-columns:105px 1fr auto;font-size:14px}
+body.movil .tyvit{height:200px}
+body.movil .modal .box{max-height:calc(100dvh - 24px);overflow:auto;width:calc(100vw - 20px);max-width:560px;padding:16px}
+body.movil #tyPausa .pbox{min-width:0;width:min(340px,calc(100vw - 40px))}
+body.movil table{font-size:13px}
+
+/* ---------- carrera ---------- */
+body.movil #tyRace .kb{display:none}
+body.movil #tyRace .tytop{padding:0 max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px))}
+body.movil #tyQuit{display:none}
+#tyPausaBtn{pointer-events:auto;width:44px;height:44px;border-radius:12px;background:rgba(10,12,18,.62);border:2px solid var(--linea);font-size:18px;color:var(--crema)}
+body.movil #tyRace .tyside{top:calc(env(safe-area-inset-top,0px) + 8px);bottom:auto;right:max(10px,env(safe-area-inset-right,0px));flex-direction:row;gap:6px}
+body.movil #tyRace .tyside button{min-width:0;width:auto;padding:0 10px;height:40px;font-size:12px}
+body.movil #tyRace .typos{display:none}
+body.movil #tyRace .tyhud{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 6px);width:auto;flex-direction:row;align-items:center;gap:4px;padding:2px 12px;background:rgba(8,10,16,.55);border:1px solid rgba(255,255,255,.08);border-radius:12px}
+body.movil #tyRace .tyhud .tyspd{font-size:22px;text-align:center}
+body.movil #tyRace .tyhud .tybar{display:none}
+body.movil.tyrun #sndBtn,body.movil.tyrun #sndPanel{display:none}
+body.movil .ini2{grid-template-columns:1fr}
+@media (orientation:landscape){body.movil .ini2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+body.movil #tyRace .tymsg{bottom:calc(env(safe-area-inset-bottom,0px) + 104px);font-size:16px;left:22vw;right:22vw}
+body.movil #tyEnt{top:calc(env(safe-area-inset-top,0px) + 56px);right:max(10px,env(safe-area-inset-right,0px));padding:6px 10px;font-size:13px}
+body.movil #tyEnt b{font-size:14px}
+body.movil #tyEnt small{display:none}
+
+/* los botones: pulgar izquierdo dobla (◀ ▶), pulgar derecho acelera */
+body.movil #tyRace .tyctrl{display:block;position:absolute;inset:0;padding:0;pointer-events:none;background:none}
+body.movil #tyRace .tyctrl button{position:absolute;pointer-events:auto;height:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);touch-action:none;
+  border:2px solid rgba(255,255,255,.16);background:rgba(20,26,40,.55);box-shadow:0 4px 0 rgba(0,0,0,.45);backdrop-filter:blur(3px);color:var(--crema)}
+body.movil #tyRace .tyctrl button.on{background:rgba(242,182,50,.55);border-color:var(--oro);transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.45)}
+body.movil #tyRace #tyIzq{left:max(14px,env(safe-area-inset-left,0px));width:min(104px,14vw);height:min(104px,40vh);border-radius:22px;font-size:32px}
+body.movil #tyRace #tyDer{left:calc(max(14px,env(safe-area-inset-left,0px)) + min(104px,14vw) + 12px);width:min(104px,14vw);height:min(104px,40vh);border-radius:22px;font-size:32px}
+body.movil #tyRace #tyGas{right:max(14px,env(safe-area-inset-right,0px));width:min(190px,24vw);height:min(150px,46vh);border-radius:26px;font-size:20px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+body.movil #tyRace #tyGas small{display:block;font-size:11px;font-weight:600;opacity:.75;margin-top:4px}
+body.movil #tyRace #tyGas{background:rgba(205,38,56,.62)}
+body.movil #tyRace #tyGas.on{background:rgba(46,160,90,.65);border-color:#5be38a}
+
+/* vertical: aviso para girar el teléfono (la carrera es horizontal) */
+#giraCel{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#05070d;color:var(--crema);text-align:center;padding:30px}
+#giraCel i{font-style:normal;font-size:64px;animation:gira 1.8s ease-in-out infinite}
+#giraCel b{font:400 30px var(--f-display);color:var(--oro)}
+#giraCel span{font:600 16px var(--f-ui);color:var(--crema-2);max-width:300px}
+@keyframes gira{0%,20%{transform:rotate(0)}50%,70%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (orientation:portrait){body.movil.tyrun #giraCel{display:flex}}
+
+/* botón para instalar la app */
+#instalar{display:none}
+body.movil #instalar.si{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#1d4e89,#123055);border:1px solid #3d79c2}
+#instalar b{font:800 16px var(--f-ui);color:#fff;display:block}
+#instalar span{font:500 13px var(--f-ui);color:#cfe1ff}
+#instalar button{margin-left:auto;flex:0 0 auto;width:auto;padding:0 16px}
+body.movil #sndBtn{display:none}
